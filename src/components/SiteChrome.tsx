@@ -61,20 +61,6 @@ type NavItem = {
   }>;
 };
 
-function NavigationLink({
-  href,
-  ...props
-}: {
-  href: string;
-  className: string;
-  children: React.ReactNode;
-  onClick?: () => void;
-  "aria-current"?: "page";
-}) {
-  if (href === "/Satara") return <a href={href} {...props} />;
-  return <Link href={href} {...props} />;
-}
-
 export function SiteChrome({ division, children }: SiteChromeProps) {
   return (
     <div className={`page-shell ${division === "solar" ? "solar-font" : ""}`}>
@@ -109,12 +95,10 @@ function SiteHeader({ division }: { division: Division }) {
     { href: "/realty-listings", label: "Listings" },
     { href: "/solar-shop", label: "Solar Shop" }
   ];
-  const routes: NavItem[] = [
-    ...(division === "group"
+  const routes: NavItem[] =
+    division === "group"
       ? groupRoutes
-      : (divisionRoutes[division] as NavItem[])),
-    { href: "/Satara", label: "Satara" }
-  ];
+      : (divisionRoutes[division] as NavItem[]);
 
   return (
     <header
@@ -147,7 +131,7 @@ function SiteHeader({ division }: { division: Division }) {
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {routes.map((item) => (
             <div key={item.href} className="group relative">
-              <NavigationLink
+              <Link
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`inline-flex min-h-10 items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -160,7 +144,7 @@ function SiteHeader({ division }: { division: Division }) {
                 {item.children ? (
                   <ChevronDown size={15} aria-hidden="true" />
                 ) : null}
-              </NavigationLink>
+              </Link>
               {item.children ? (
                 <div className="invisible absolute left-0 top-full min-w-48 translate-y-2 rounded-lg border border-white/10 bg-ink/94 p-2 opacity-0 shadow-soft transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
                   {item.children.map((child) => (
@@ -203,7 +187,7 @@ function SiteHeader({ division }: { division: Division }) {
             {routes.map((item) => (
               <div key={item.href}>
                 <div className="flex items-center gap-1">
-                  <NavigationLink
+                  <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={pathname === item.href ? "page" : undefined}
@@ -214,7 +198,7 @@ function SiteHeader({ division }: { division: Division }) {
                     }`}
                   >
                     {item.label}
-                  </NavigationLink>
+                  </Link>
                   {item.children ? (
                     <button
                       type="button"
